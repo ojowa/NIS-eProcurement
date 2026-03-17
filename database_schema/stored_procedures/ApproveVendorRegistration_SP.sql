@@ -11,11 +11,11 @@ BEGIN
     SET
         vendor_status = p_vendor_status,
         is_active = CASE WHEN p_vendor_status = 'Active' THEN TRUE ELSE FALSE END,
-        updated_by = p_updated_by,
+        updated_by = COALESCE(NULLIF(BTRIM(p_updated_by), ''), CURRENT_USER),
         updated_at = NOW()
     WHERE vendor_id = p_vendor_id;
 
-    -- Note: If we had a workflow_audit or review_notes table, we would insert p_notes there.
-    -- For now, we fulfill the requirement of using a SP for write operations.
+    -- Review notes are accepted for API compatibility and future audit persistence.
+    PERFORM p_notes;
 END;
 $$ LANGUAGE plpgsql;
