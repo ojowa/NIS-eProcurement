@@ -16,9 +16,9 @@ AS $$
 BEGIN
     IF EXISTS (
         SELECT 1
-        FROM vendor_sourcing.bids
-        WHERE tender_id = p_tender_id
-          AND vendor_id = p_vendor_id
+        FROM vendor_sourcing.bids AS b
+        WHERE b.tender_id = p_tender_id
+          AND b.vendor_id = p_vendor_id
     ) THEN
         RAISE EXCEPTION 'Bid already submitted for this tender.'
             USING ERRCODE = '23505';
@@ -41,7 +41,7 @@ BEGIN
         p_validity_period_days,
         'Submitted'
     )
-    RETURNING bids.bid_id, bids.tender_id, bids.vendor_id;
+    RETURNING vendor_sourcing.bids.bid_id, vendor_sourcing.bids.tender_id, vendor_sourcing.bids.vendor_id;
 END;
 $$;
 
