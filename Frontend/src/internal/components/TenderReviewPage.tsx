@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { fetchTenders } from '../services/tenderService';
 import type { InternalModule, TenderSummary, TenderDetail, RoleKey } from '../types/internal';
 import { TenderDetailContent } from './tenderWorkspace/detailViews';
-import { TenderCreateView } from './tenderWorkspace/sectionViews';
 import { WorkflowProgressStepper } from './WorkflowProgressStepper';
 import { canEditTenderFromAuthority, toTitle } from './tenderWorkspace/helpers';
 
