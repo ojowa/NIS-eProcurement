@@ -44,6 +44,7 @@ export interface InternalModule {
   isVisible?: boolean;
   hasRoleOverride?: boolean;
   hasUserOverride?: boolean;
+  requiredPermission?: string;
 }
 
 export interface MonitoringStatusItem {

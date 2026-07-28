@@ -429,7 +429,8 @@ export const fetchInternalModules = async (token?: string | null): Promise<Inter
       grantSource: typeof module.GrantSource === 'string' ? module.GrantSource : undefined,
       isVisible: typeof module.IsVisible === 'boolean' ? module.IsVisible : undefined,
       hasRoleOverride: typeof module.HasRoleOverride === 'boolean' ? module.HasRoleOverride : undefined,
-      hasUserOverride: typeof module.HasUserOverride === 'boolean' ? module.HasUserOverride : undefined
+      hasUserOverride: typeof module.HasUserOverride === 'boolean' ? module.HasUserOverride : undefined,
+      requiredPermission: typeof module.RequiredPermission === 'string' ? module.RequiredPermission : undefined
     }));
 };
 
@@ -472,7 +473,8 @@ export const fetchInternalModulesCatalog = async (token?: string | null): Promis
       grantSource: typeof module.GrantSource === 'string' ? module.GrantSource : undefined,
       isVisible: typeof module.IsVisible === 'boolean' ? module.IsVisible : undefined,
       hasRoleOverride: typeof module.HasRoleOverride === 'boolean' ? module.HasRoleOverride : undefined,
-      hasUserOverride: typeof module.HasUserOverride === 'boolean' ? module.HasUserOverride : undefined
+      hasUserOverride: typeof module.HasUserOverride === 'boolean' ? module.HasUserOverride : undefined,
+      requiredPermission: typeof module.RequiredPermission === 'string' ? module.RequiredPermission : undefined
     }));
 };
 
