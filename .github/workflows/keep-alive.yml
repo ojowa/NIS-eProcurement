@@ -2,7 +2,8 @@ name: Keep-Alive
 
 on:
   schedule:
-    - cron: '*/3 * * * *'
+    # Render free tier spins down after 15 minutes idle; ping every 10 to stay warm.
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -11,5 +12,5 @@ jobs:
     steps:
       - name: Ping API (open tenders)
         run: |
-          curl -sf https://centralprocure.onrender.com/api/Tender/open || exit 1
+          curl -sf --max-time 60 https://centralprocure.onrender.com/api/Tender/open || exit 1
           echo "API ping successful at $(date -u)"
