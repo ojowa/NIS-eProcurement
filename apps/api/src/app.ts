@@ -1,7 +1,8 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
-import helmet from 'helmet';
+import { createRequire } from 'node:module';
+import type { RequestHandler } from 'express';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { authRouter } from './routes/auth.js';
@@ -40,6 +41,8 @@ import { authMiddleware } from './middleware/auth.js';
 import { securityStampMiddleware } from './middleware/security-stamp.js';
 import { sessionIdleTimeoutMiddleware } from './middleware/session-idle.js';
 
+const require = createRequire(import.meta.url);
+const helmet = require('helmet') as () => RequestHandler;
 
 export const createApp = () => {
   const app = express();
