@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
-import * as helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { authRouter } from './routes/auth.js';
@@ -39,6 +39,8 @@ import { csrfMiddleware } from './middleware/csrf.js';
 import { authMiddleware } from './middleware/auth.js';
 import { securityStampMiddleware } from './middleware/security-stamp.js';
 import { sessionIdleTimeoutMiddleware } from './middleware/session-idle.js';
+
+const helmet = helmetModule.default ?? helmetModule;
 
 export const createApp = () => {
   const app = express();
