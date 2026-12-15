@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
-import helmet from 'helmet';
+import * as helmet from 'helmet';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { authRouter } from './routes/auth.js';
