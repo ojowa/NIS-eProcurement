@@ -40,11 +40,10 @@ import { authMiddleware } from './middleware/auth.js';
 import { securityStampMiddleware } from './middleware/security-stamp.js';
 import { sessionIdleTimeoutMiddleware } from './middleware/session-idle.js';
 
-const helmet = helmetModule.default ?? helmetModule;
 
 export const createApp = () => {
   const app = express();
-
+ const helmet = helmetModule.default ?? helmetModule;
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(
