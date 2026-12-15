@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
-import * as helmetModule from 'helmet';
+import helmet from 'helmet';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { authRouter } from './routes/auth.js';
@@ -43,7 +43,6 @@ import { sessionIdleTimeoutMiddleware } from './middleware/session-idle.js';
 
 export const createApp = () => {
   const app = express();
- const helmet = helmetModule.default ?? helmetModule;
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(
