@@ -19,6 +19,7 @@ connectivity.
 | --- | --- |
 | `npm run dev` | Run with live reload via `tsx watch`. |
 | `npm run build` | Compile to `dist/`. |
+| `npm run db:migrate` | Apply pending PostgreSQL migrations. |
 | `npm start` | Run the compiled `dist/server.js`. |
 | `npm run typecheck` | Type-check without emitting. |
 
@@ -45,3 +46,12 @@ Create the Render service from the repository root with:
 - Dockerfile path: `apps/api/Dockerfile`
 
 Set `CORS_ALLOWED_ORIGINS`, `DATABASE_URL`, and `JWT_KEY` as environment variables.
+
+Vercel production builds run `npm run db:migrate` before the API build; preview builds
+skip migrations to avoid changing a shared production database. The migration runner
+serializes deployments with a PostgreSQL advisory lock, records applied files and
+checksums, and applies each migration once. The existing database is baselined through
+migration 155 when its current schema is detected; a fresh database runs the full ordered
+migration history. Add new, immutable migration files with a version greater than 155. A
+partially initialized schema without migration history causes the deploy to fail rather
+than replaying potentially destructive legacy migrations.
